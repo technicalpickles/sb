@@ -94,11 +94,13 @@ export function buildMcpServer({ vault, version }: BuildMcpServerOptions): McpSe
   server.registerTool(
     'daily_path',
     {
-      description: "Return the vault-relative path of today's daily note.",
-      inputSchema: {},
+      description: "Return the path of a daily note: today's, or the day given by `date`.",
+      inputSchema: {
+        date: z.string().optional().describe('Day as YYYY-MM-DD (defaults to today)'),
+      },
       annotations: { readOnlyHint: true },
     },
-    async () => runTool(() => dailyPath(vault)),
+    async ({ date }) => runTool(() => dailyPath(vault, date)),
   );
 
   server.registerTool(
