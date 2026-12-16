@@ -9,11 +9,12 @@ export function registerDailyCommands(program: Command): void {
 
   daily
     .command('path')
-    .description("Show today's daily note path")
+    .description("Show a daily note path (today's unless --date is given)")
     .option('--vault <name>', 'Vault name (uses default if omitted)')
-    .action(async (opts: { vault?: string }) => {
+    .option('--date <YYYY-MM-DD>', "Day to show instead of today")
+    .action(async (opts: { vault?: string; date?: string }) => {
       const v = await resolveVault(opts.vault);
-      console.log(await dailyPath(v));
+      console.log(await dailyPath(v, opts.date));
     });
 
   daily

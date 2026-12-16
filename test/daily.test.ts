@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { parseDailyDate } from '../src/core/daily.js';
 import { DailyNoteManager } from '../src/services/DailyNoteManager.js';
 import { ObsidianParser } from '../src/services/ObsidianParser.js';
 import { mkdtemp, writeFile, mkdir, readFile, rm } from 'fs/promises';
@@ -327,4 +328,18 @@ describe('DailyNoteManager', () => {
       '',
     ].join('\n'));
   });
+});
+
+describe('parseDailyDate', () => {
+  it('parses YYYY-MM-DD as a local date', () => {
+    const d = parseDailyDate('2026-01-02');
+    expect([d.getFullYear(), d.getMonth(), d.getDate()]).toEqual([2026, 0, 2]);
+  });
+
+  it.each(['2026-1-2', '2026-02-30', '2026-13-01', 'yesterday', '', '2026-01-02T00:00'])(
+    'rejects %j',
+    (bad) => {
+      expect(() => parseDailyDate(bad)).toThrow(/expected YYYY-MM-DD/);
+    },
+  );
 });
