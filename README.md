@@ -93,7 +93,7 @@ Notes use Zettelkasten naming (`YYYYMMDDHHmm slug.md`) and land in your vault's 
 ### Daily
 
 ```bash
-sb daily path                                         # Today's daily note path
+sb daily path [--date YYYY-MM-DD]                     # Daily note path (today by default)
 sb daily append --section "## Links" --content "..."  # Append to a section
 ```
 

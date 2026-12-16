@@ -646,12 +646,13 @@ Commands:
   help [command]     display help for command
 ```
 
-### `sb daily path --vault <name>`
+### `sb daily path --vault <name> [--date <YYYY-MM-DD>]`
 
-Returns the full filesystem path to today's daily note.
+Returns the full filesystem path to a daily note: today's, or the day given by `--date`.
 
 ```
 sb daily path --vault test
+sb daily path --vault test --date 2026-02-14
 ```
 
 **Output:**
@@ -662,7 +663,7 @@ sb daily path --vault test
 
 **Behavior:**
 - Daily note folder is read from `.obsidian/daily-notes.json` `folder` field, falls back to `Daily`
-- Filename format: `YYYY-MM-DD.md` using today's date
+- Filename format: `YYYY-MM-DD.md` using today's date, or `--date` when given (strict `YYYY-MM-DD`; anything else is an error)
 
 ### `sb daily append --vault <name> --section <header> --content <text>`
 
