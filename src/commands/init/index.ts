@@ -1,7 +1,8 @@
 import { Command } from 'commander';
 import { ObsidianParser } from '../../services/ObsidianParser.js';
+import { ConfigManager } from '../../services/ConfigManager.js';
 import { readFile, writeFile, mkdir, access } from 'fs/promises';
-import { join } from 'path';
+import { dirname, join } from 'path';
 import { homedir } from 'os';
 import { createInterface } from 'readline';
 
@@ -95,8 +96,8 @@ async function runInit(opts: InitOptions): Promise<void> {
   }
 
   // Write/update config
-  const configDir = join(homedir(), '.claude');
-  const configPath = join(configDir, 'second-brain.md');
+  const configPath = new ConfigManager().configPath;
+  const configDir = dirname(configPath);
   await mkdir(configDir, { recursive: true });
 
   let existingContent = '';
