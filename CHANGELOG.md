@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/technicalpickles/sb/compare/v0.8.0...v0.9.0) (2026-12-16)
+
+
+### Features
+
+* add SB_CONFIG_PATH to override the config file location ([#40](https://github.com/technicalpickles/sb/issues/40)) ([bd23947](https://github.com/technicalpickles/sb/commit/bd23947b944fc08410a0c85038eec96b35dad515))
+* **daily:** add --date to daily path ([#41](https://github.com/technicalpickles/sb/issues/41)) ([0977507](https://github.com/technicalpickles/sb/commit/09775070cd8c85a29d42df8a9443b1de25f983b4))
+
 ## [0.8.0](https://github.com/technicalpickles/sb/compare/v0.7.0...v0.8.0) (2026-11-09)
 
 
