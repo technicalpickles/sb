@@ -994,6 +994,7 @@ echo '{"session_id": "abc123"}' | sb hooks devlog-nudge check
 
 ### Environment variables
 
+- `SB_CONFIG_PATH` - path of the config file every command reads and `sb init` writes. Defaults to `~/.claude/second-brain.md`. Point it at a scratch file to run against a throwaway vault without touching the real config.
 - `SB_DEVLOG_NUDGE_CAP` - maximum nudges per session before `immediate`/`check` go quiet. Unset or empty defaults to 3. `0` means unlimited. Non-numeric or negative values also fall back to the default.
 - `SB_DEVLOG_NUDGE_STATE_DIR` - directory nudge state is persisted in, one JSON file per session (named after the session id). Defaults to `sb-devlog-nudge` under the OS temp directory.
 

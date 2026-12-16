@@ -26,14 +26,22 @@ export class ConfigNotFoundError extends SbError {
 }
 
 export class ConfigManager {
-  private homeDir: string;
+  private homeDir?: string;
 
+  // An explicit homeDir wins over SB_CONFIG_PATH, so tests that pass one stay isolated.
   constructor(homeDir?: string) {
-    this.homeDir = homeDir ?? homedir();
+    this.homeDir = homeDir;
   }
 
   get configPath(): string {
-    return join(this.homeDir, '.claude', 'second-brain.md');
+    if (this.homeDir === undefined && process.env.SB_CONFIG_PATH) {
+      return process.env.SB_CONFIG_PATH;
+    }
+    return join(this.home, '.claude', 'second-brain.md');
+  }
+
+  private get home(): string {
+    return this.homeDir ?? homedir();
   }
 
   async load(): Promise<Config> {
@@ -107,10 +115,10 @@ export class ConfigManager {
 
   private expandTilde(filePath: string): string {
     if (filePath === '~') {
-      return this.homeDir;
+      return this.home;
     }
     if (filePath.startsWith('~/')) {
-      return join(this.homeDir, filePath.slice(2));
+      return join(this.home, filePath.slice(2));
     }
     return filePath;
   }

@@ -223,4 +223,27 @@ describe('ConfigManager', () => {
     const vault = mgr.getVault(config, 'nonexistent');
     expect(vault).toBeUndefined();
   });
+
+  describe('SB_CONFIG_PATH', () => {
+    const original = process.env.SB_CONFIG_PATH;
+    afterEach(() => {
+      if (original === undefined) delete process.env.SB_CONFIG_PATH;
+      else process.env.SB_CONFIG_PATH = original;
+    });
+
+    it('overrides the default config location', async () => {
+      const custom = join(tempDir, 'elsewhere.md');
+      await writeFile(custom, '## Vaults\n\n- scratch: /tmp/scratch-vault\n\nDefault: scratch');
+      process.env.SB_CONFIG_PATH = custom;
+
+      const mgr = new ConfigManager();
+      expect(mgr.configPath).toBe(custom);
+      expect((await mgr.load()).default).toBe('scratch');
+    });
+
+    it('loses to an explicit homeDir', () => {
+      process.env.SB_CONFIG_PATH = join(tempDir, 'elsewhere.md');
+      expect(new ConfigManager(tempDir).configPath).toBe(join(tempDir, '.claude', 'second-brain.md'));
+    });
+  });
 });
