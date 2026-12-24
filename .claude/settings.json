@@ -20,7 +20,6 @@
     }
   },
   "enabledPlugins": {
-    "superpowers@superpowers-marketplace": true,
     "elements-of-style@superpowers-marketplace": true,
     "git@pickled-claude-plugins": true,
     "ci-cd-tools@pickled-claude-plugins": true,

@@ -255,7 +255,7 @@ describe('sb hooks devlog-nudge mark + check', () => {
 
   it('check clears the marker: a second check on the same session is silent', () => {
     runCliStdin(
-      ['hooks', 'devlog-nudge', 'mark', '--skill', 'superpowers:executing-plans'],
+      ['hooks', 'devlog-nudge', 'mark', '--skill', 'pstack:poteto-mode'],
       JSON.stringify({ session_id: 'sess-mc-3' }),
     );
     runCliStdin(['hooks', 'devlog-nudge', 'check'], JSON.stringify({ session_id: 'sess-mc-3' }));
