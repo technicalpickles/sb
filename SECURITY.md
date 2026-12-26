@@ -74,7 +74,7 @@ gh pr merge <number> --squash --admin --match-head-commit <sha you reviewed>
 - Once a pull request has `josh-ok` and green CI, anything with write access can do the merge, and can change the title or the commit message when it does. It can't change the code.
 - If I push on top of someone else's commit in my own pull request, `josh-ok` covers their commit too.
 - If `josh-ok.yml` doesn't run, the last status stays. After turning auto-merge off, check that `josh-ok` went back to pending.
-- Older commits in this repository's history have a `publish.yml` that doesn't use the `release` environment. Requiring the `release` environment in npm's trusted publisher settings closes this. **Not yet confirmed.**
+- Older commits in this repository's history have a `publish.yml` that doesn't use the `release` environment. npm's trusted publisher requires the `release` environment (checked 2026-12-25), so those copies can't publish as long as that setting stays.
 - A published GitHub release can be edited, or deleted and recreated. Recreating one reruns the publish job, and npm won't accept the same version twice.
 
 ## Checking the settings
