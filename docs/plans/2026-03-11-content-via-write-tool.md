@@ -1,7 +1,5 @@
 # Content via Write Tool Implementation Plan
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** Make `--content` optional on `sb note create` so the plugin can use Claude's Write tool for note bodies instead of passing content via CLI args (which creates hard-to-approve Bash prompts).
 
 **Architecture:** sb handles metadata (frontmatter, Zettelkasten filename, provenance) and returns the path. Claude's Write tool handles the body. This aligns with the existing design principle: "sb handles data, Claude handles decisions/prose."
