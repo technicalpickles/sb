@@ -1,0 +1,35 @@
+name: josh-ok
+
+# Posts the `josh-ok` commit status that main requires. SECURITY.md has the rule.
+#
+# workflow_run always uses the copy of this file on main, and the script comes from main too. No
+# pull request code is checked out or run here, and the commit is the only thing taken from the event.
+
+on:
+  workflow_run:
+    workflows: [josh-ok trigger]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+# One at a time for each commit, so an older answer can't land on top of a newer one.
+concurrency:
+  group: josh-ok-${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  # Never name a job `josh-ok`: its check run would count towards the required status.
+  decide:
+    if: github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/josh-ok/josh-ok.mjs?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/josh-ok.mjs"
+          node "$RUNNER_TEMP/josh-ok.mjs"
