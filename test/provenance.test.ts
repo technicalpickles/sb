@@ -33,14 +33,28 @@ describe('ProvenanceService', () => {
   it('handles detached HEAD (no branch)', async () => {
     const tempDir = await mkdtemp(join(tmpdir(), 'sb-test-'));
     try {
+      // Ignore the developer's git config (e.g. commit signing) and supply
+      // an identity, so the test behaves the same on every machine.
+      const env = {
+        ...process.env,
+        GIT_CONFIG_GLOBAL: '/dev/null',
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_AUTHOR_NAME: 'Test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      };
+
       // Create a repo with a commit, then detach HEAD
       execSync('git init && git commit --allow-empty -m "init"', {
         cwd: tempDir,
         stdio: 'pipe',
+        env,
       });
       execSync('git checkout --detach HEAD', {
         cwd: tempDir,
         stdio: 'pipe',
+        env,
       });
 
       const service = new ProvenanceService(tempDir);
