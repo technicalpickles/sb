@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtemp, mkdir, writeFile, rm } from 'fs/promises';
 import { join } from 'path';
 import { tmpdir } from 'os';
+import { runCli } from './helpers/run-cli.js';
 import { parseFrontmatter, extractTitle, extractSections, extractWikiLinks } from '../src/utils/markdown.js';
 
 // Test the parsing logic directly (same as command handler)
@@ -117,5 +118,34 @@ Just content, no subsections, no links.
 
     expect(result.sections).toEqual([]);
     expect(result.links).toEqual([]);
+  });
+});
+
+describe('note read CLI', () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await mkdtemp(join(tmpdir(), 'sb-note-read-'));
+  });
+
+  afterEach(async () => {
+    await rm(root, { recursive: true, force: true });
+  });
+
+  it('reads a note whose filename contains "..."', async () => {
+    const home = join(root, 'home');
+    const vault = join(root, 'vault');
+    await mkdir(join(home, '.claude'), { recursive: true });
+    await mkdir(join(vault, 'Resources'), { recursive: true });
+    await writeFile(
+      join(home, '.claude', 'second-brain.md'),
+      `## Vaults\n\n- primary: ${vault}\n\nDefault: primary\n`,
+    );
+    await writeFile(join(vault, 'Resources', 'wait... what.md'), '# Wait What\n\nBody.\n');
+
+    const r = runCli(['note', 'read', '--vault', 'primary', '--note', 'Resources/wait... what.md'], { home });
+
+    expect(r.code).toBe(0);
+    expect(JSON.parse(r.stdout).title).toBe('Wait What');
   });
 });

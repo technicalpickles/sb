@@ -14,6 +14,20 @@ describe('validatePath', () => {
     expect(() => validatePath('..')).toThrow(PathValidationError);
   });
 
+  it('accepts ".." inside a filename', () => {
+    expect(() => validatePath('Resources/wait... what.md')).not.toThrow();
+    expect(() => validatePath('a..b.md')).not.toThrow();
+    expect(() => validatePath('...md')).not.toThrow();
+  });
+
+  it('rejects ".." as a whole segment', () => {
+    expect(() => validatePath('..')).toThrow(PathValidationError);
+    expect(() => validatePath('../x.md')).toThrow(PathValidationError);
+    expect(() => validatePath('Areas/../../secret.md')).toThrow(PathValidationError);
+    expect(() => validatePath('Areas/..')).toThrow(PathValidationError);
+    expect(() => validatePath('Areas\\..\\x.md')).toThrow(PathValidationError);
+  });
+
   it('rejects control characters', () => {
     expect(() => validatePath('note\x00.md')).toThrow(PathValidationError);
     expect(() => validatePath('note\x1f.md')).toThrow(PathValidationError);

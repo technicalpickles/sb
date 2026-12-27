@@ -23,9 +23,9 @@ export function validatePath(input: string): string {
     throw new PathValidationError(`Path contains URL-encoded characters: ${input}`);
   }
 
-  // Reject path traversal sequences
-  // Check both before and after normalization
-  if (input.includes('..')) {
+  // Reject path traversal: a whole segment equal to `..` (either separator).
+  // `..` inside a filename, like `wait... what.md`, is fine.
+  if (input.split(/[/\\]/).some((segment) => segment === '..')) {
     throw new PathValidationError(`Path contains traversal sequence: ${input}`);
   }
 
