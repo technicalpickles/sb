@@ -75,7 +75,7 @@ PRs are **squash-merged only** (repo setting), and **the PR title must be a [Con
 
 `main` is a protected branch requiring the `test (20)`, `test (22)`, and `lint` status checks to pass before merge, so a PR can't land without a valid Conventional Commit title.
 
-`main` also requires `josh-ok`, which passes when the owner turns on auto-merge (`gh pr merge --squash --auto`) or approves someone else's commit. While the older `main-merge` ruleset is active, merging needs the bypass instead (`gh pr merge --squash --admin`). Only repository admins can create `v*` tags. Read [SECURITY.md](SECURITY.md) before merging a release PR or changing anything in `.github/`.
+`main` also requires `owner-approved`, which passes when the owner turns on auto-merge (`gh pr merge --squash --auto`) or approves someone else's commit. Only repository admins can create `v*` tags. Read [SECURITY.md](SECURITY.md) before merging a release PR or changing anything in `.github/`.
 
 ## Code Conventions
 
