@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/technicalpickles/sb/compare/v0.9.0...v0.9.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* allow ".." inside a note filename ([#51](https://github.com/technicalpickles/sb/issues/51)) ([6cc6115](https://github.com/technicalpickles/sb/commit/6cc6115bbc8f3ea93c65cea40591b11381ff8779))
+
 ## [0.9.0](https://github.com/technicalpickles/sb/compare/v0.8.0...v0.9.0) (2026-12-16)
 
 
