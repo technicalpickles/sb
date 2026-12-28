@@ -1,5 +1,6 @@
-import { writeFile } from 'fs/promises';
+import { mkdir, stat, writeFile } from 'fs/promises';
 import { join } from 'path';
+import { NotFoundError } from '../utils/errors.js';
 
 export interface NoteOptions {
   title: string;
@@ -102,6 +103,14 @@ export class NoteBuilder {
     if (this.content) {
       lines.push(this.content, '');
     }
+
+    // Make the inbox folder on demand, but never the vault itself: a wrong
+    // vault path must not silently produce a new vault.
+    const vaultStat = await stat(vaultPath).catch(() => undefined);
+    if (!vaultStat?.isDirectory()) {
+      throw new NotFoundError(`Vault directory not found: ${vaultPath}`);
+    }
+    await mkdir(join(vaultPath, inboxFolder), { recursive: true });
 
     await writeFile(path, lines.join('\n'));
 
