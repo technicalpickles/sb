@@ -33,9 +33,15 @@ describe('sb daily path --date', () => {
     expect(r.stdout.trim()).toMatch(/Fleeting\/\d{4}-\d{2}-\d{2}\.md$/);
   });
 
-  it('rejects an impossible date', () => {
+  it('rejects an impossible date with a one-line error', () => {
     const r = runCli(['daily', 'path', '--date', '2026-02-30'], { home });
-    expect(r.code).not.toBe(0);
-    expect(r.stderr).toMatch(/expected YYYY-MM-DD/);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toBe('Invalid date "2026-02-30": expected YYYY-MM-DD\n');
+  });
+
+  it('rejects a non-date with a one-line error', () => {
+    const r = runCli(['daily', 'path', '--date', 'nope'], { home });
+    expect(r.code).toBe(1);
+    expect(r.stderr).toBe('Invalid date "nope": expected YYYY-MM-DD\n');
   });
 });
