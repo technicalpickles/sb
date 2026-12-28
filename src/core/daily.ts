@@ -1,6 +1,7 @@
 import type { Vault } from '../services/ConfigManager.js';
 import { ObsidianParser } from '../services/ObsidianParser.js';
 import { DailyNoteManager } from '../services/DailyNoteManager.js';
+import { InvalidInputError } from '../utils/errors.js';
 
 export interface DailyAppendArgs {
   section: string;
@@ -26,7 +27,7 @@ export function parseDailyDate(value: string): Date {
   const [y, mo, d] = m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [];
   const date = new Date(y ?? NaN, (mo ?? 1) - 1, d ?? 1);
   if (!m || date.getFullYear() !== y || date.getMonth() !== mo! - 1 || date.getDate() !== d) {
-    throw new Error(`Invalid date "${value}": expected YYYY-MM-DD`);
+    throw new InvalidInputError(`Invalid date "${value}": expected YYYY-MM-DD`);
   }
   return date;
 }
