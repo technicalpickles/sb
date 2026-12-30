@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { NoteBuilder } from '../src/services/NoteBuilder.js';
 import { ProvenanceService } from '../src/services/ProvenanceService.js';
-import { mkdtemp, mkdir, readdir, readFile, rm } from 'fs/promises';
+import { existsSync } from 'fs';
+import { mkdtemp, mkdir, readdir, readFile, rm, stat } from 'fs/promises';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -81,6 +82,34 @@ describe('NoteBuilder', () => {
 
     expect(content).toContain('# My Great Insight');
     expect(content).toContain('The insight content');
+  });
+
+  it('creates a missing inbox folder', async () => {
+    const result = await new NoteBuilder({ title: 'Fresh vault' }).create(tempDir, 'New Inbox');
+
+    expect(await readdir(join(tempDir, 'New Inbox'))).toEqual([result.filename]);
+  });
+
+  it('creates a missing nested inbox folder', async () => {
+    const result = await new NoteBuilder({ title: 'Nested' }).create(tempDir, 'Areas/Inbox');
+
+    expect(await readdir(join(tempDir, 'Areas', 'Inbox'))).toEqual([result.filename]);
+  });
+
+  it('does not create a missing vault folder', async () => {
+    const missingVault = join(tempDir, 'no-such-vault');
+
+    await expect(
+      new NoteBuilder({ title: 'Wrong vault' }).create(missingVault, 'Inbox'),
+    ).rejects.toThrow(/Vault directory not found/);
+    await expect(stat(missingVault)).rejects.toThrow();
+  });
+
+  it('preview does not create a missing inbox folder', () => {
+    const preview = new NoteBuilder({ title: 'Dry run' }).preview(tempDir, 'Missing Inbox');
+
+    expect(preview.path).toContain('Missing Inbox');
+    expect(existsSync(join(tempDir, 'Missing Inbox'))).toBe(false);
   });
 
   it('creates note with auto provenance source', async () => {
