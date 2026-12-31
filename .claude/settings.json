@@ -21,7 +21,6 @@
   },
   "enabledPlugins": {
     "elements-of-style@superpowers-marketplace": true,
-    "git@pickled-claude-plugins": true,
     "ci-cd-tools@pickled-claude-plugins": true,
     "dev-tools@pickled-claude-plugins": true,
     "working-in-monorepos@pickled-claude-plugins": true,
