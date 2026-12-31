@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2](https://github.com/technicalpickles/sb/compare/v0.9.1...v0.9.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **note:** create the inbox folder when note create needs it ([#60](https://github.com/technicalpickles/sb/issues/60)) ([2e46aae](https://github.com/technicalpickles/sb/commit/2e46aaec57f265553841a494569d9c1afe5e2bdf))
+* show a one-line error for a bad --date ([#58](https://github.com/technicalpickles/sb/issues/58)) ([15bb87b](https://github.com/technicalpickles/sb/commit/15bb87bb5e1fab9be58c79ccf8e71a529f89158a))
+
 ## [0.9.1](https://github.com/technicalpickles/sb/compare/v0.9.0...v0.9.1) (2026-12-27)
 
 
