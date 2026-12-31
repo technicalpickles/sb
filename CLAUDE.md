@@ -75,6 +75,8 @@ PRs are **squash-merged only** (repo setting), and **the PR title must be a [Con
 
 `main` is a protected branch requiring the `test (20)`, `test (22)`, and `lint` status checks to pass before merge, so a PR can't land without a valid Conventional Commit title.
 
+A stacked PR (one based on another branch) gets no `test` run until its base is `main`, because `ci.yml` only runs on PRs into `main`. Changing the base doesn't start a run by itself. Push a commit after that, or close and reopen the PR. Until then, run `npm run build && npm test` locally and say so in the PR.
+
 `main` also requires `owner-approved`, which passes when the owner turns on auto-merge (`gh pr merge --squash --auto`) or approves someone else's commit. Only repository admins can create `v*` tags. Read [SECURITY.md](SECURITY.md) before merging a release PR or changing anything in `.github/`.
 
 ## Code Conventions
