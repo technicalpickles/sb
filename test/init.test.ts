@@ -77,7 +77,8 @@ describe('sb init', () => {
   });
 
   it('scaffolds CLAUDE.md when requested', async () => {
-    runInit(`--name test --path ${vaultDir} --scaffold`);
+    const output = JSON.parse(runInit(`--name test --path ${vaultDir} --scaffold`));
+    expect(output.scaffolded).toBe(true);
 
     const claudeMd = await readFile(join(vaultDir, 'CLAUDE.md'), 'utf-8');
     expect(claudeMd).toContain('# test vault');
@@ -88,10 +89,18 @@ describe('sb init', () => {
   it('skips scaffold when CLAUDE.md already exists', async () => {
     await writeFile(join(vaultDir, 'CLAUDE.md'), '# Existing content');
 
-    runInit(`--name test --path ${vaultDir} --scaffold`);
+    const output = JSON.parse(runInit(`--name test --path ${vaultDir} --scaffold`));
+    expect(output.scaffolded).toBe(false);
 
     const claudeMd = await readFile(join(vaultDir, 'CLAUDE.md'), 'utf-8');
     expect(claudeMd).toBe('# Existing content');
+  });
+
+  it('reports scaffolded: false when scaffolding was not requested', async () => {
+    const output = JSON.parse(runInit(`--name test --path ${vaultDir}`));
+
+    expect(output.scaffolded).toBe(false);
+    await expect(access(join(vaultDir, 'CLAUDE.md'))).rejects.toThrow();
   });
 
   it('rejects duplicate vault name', () => {
