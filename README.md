@@ -9,13 +9,15 @@ CLI for Obsidian vault management. Designed for both humans and AI agents.
 Requires Node.js 20+.
 
 ```bash
-npm install -g sb
+npm install -g @techpickles/sb
 ```
+
+That installs the `sb` command. The plain `sb` package on npm is Storybook's CLI, so keep the scope.
 
 Or run directly:
 
 ```bash
-npx sb --help
+npx @techpickles/sb --help
 ```
 
 ## Quick Start
