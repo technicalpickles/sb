@@ -145,6 +145,7 @@ async function runInit(opts: InitOptions): Promise<void> {
   }
 
   // Scaffold vault CLAUDE.md if requested
+  let scaffolded = false;
   if (opts.scaffold) {
     const claudeMdPath = join(expandedPath, 'CLAUDE.md');
     if (await pathExists(claudeMdPath)) {
@@ -152,6 +153,7 @@ async function runInit(opts: InitOptions): Promise<void> {
     } else {
       const template = generateVaultClaudeMd(vaultName, obsidianConfig);
       await writeFile(claudeMdPath, template);
+      scaffolded = true;
     }
   }
 
@@ -162,7 +164,7 @@ async function runInit(opts: InitOptions): Promise<void> {
     path: vaultPath,
     obsidian: hasObsidian,
     config: configPath,
-    scaffolded: opts.scaffold && !await pathExists(join(expandedPath, 'CLAUDE.md')),
+    scaffolded,
     permissions: [
       `Read(${permPath})`,
       `Write(${permPath})`,
