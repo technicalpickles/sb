@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.3](https://github.com/technicalpickles/sb/compare/v0.9.2...v0.9.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* report scaffolded correctly and fix the README's package name ([#63](https://github.com/technicalpickles/sb/issues/63)) ([d4633d1](https://github.com/technicalpickles/sb/commit/d4633d1d15ec57e15dc4be5f570eace72678130f))
+
 ## [0.9.2](https://github.com/technicalpickles/sb/compare/v0.9.1...v0.9.2) (2026-12-30)
 
 
